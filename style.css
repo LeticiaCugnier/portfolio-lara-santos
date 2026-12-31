@@ -207,6 +207,41 @@ h2 em.em-laranja {
   background: var(--azul);
 }
 
+.botao-trabalhos {
+  padding: 0.85rem 1.15rem 0.85rem 2.2rem;
+  font-size: 0.9375rem;
+  gap: 1.1rem;
+  box-shadow: 0 14px 30px rgba(30, 29, 26, 0.22);
+}
+
+.botao-trabalhos:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 36px rgba(49, 70, 157, 0.32);
+}
+
+.seta-circulo {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--laranja);
+  color: var(--branco);
+  font-size: 1.15rem;
+  animation: seta-bounce 1.8s ease-in-out infinite;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.botao-trabalhos:hover .seta-circulo {
+  background: var(--creme);
+  color: var(--azul);
+}
+
+@keyframes seta-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
 .botao-laranja {
   background: var(--laranja);
   color: var(--branco);
@@ -247,30 +282,22 @@ h2 em.em-laranja {
   padding: clamp(2.5rem, 7vh, 5.5rem) var(--margem) clamp(4rem, 10vh, 7rem);
 }
 
-.pilulas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
+.hero-apresentacao {
+  font-family: var(--fonte-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(30, 29, 26, 0.75);
   margin-bottom: 2rem;
 }
 
-.pilula {
-  border: 1.5px solid var(--preto);
-  border-radius: 999px;
-  padding: 0.45rem 1.1rem;
-  font-family: var(--fonte-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.pilula:first-child {
-  background: var(--preto);
-  color: var(--creme);
+.hero-apresentacao .asterisco {
+  margin-right: 0.5em;
 }
 
 .hero h1 {
-  font-size: clamp(3.2rem, 8.5vw, 6.75rem);
+  font-size: clamp(3.4rem, 10.5vw, 9.5rem);
+  line-height: 0.98;
   margin-bottom: 1.75rem;
 }
 
@@ -514,30 +541,37 @@ h2 em.em-laranja {
   margin-left: 1rem;
 }
 
+.trabalhos-rodape {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+}
+
+.selinho {
+  border: 1.5px dashed var(--azul);
+  border-radius: 999px;
+  padding: 0.55rem 1.2rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--azul);
+  transform: rotate(-3deg);
+  white-space: nowrap;
+}
+
+.selinho .asterisco {
+  margin-right: 0.5em;
+}
+
 /* ---------- Sobre ---------- */
 
 .sobre {
-  background: var(--preto);
-  color: var(--creme);
+  background: var(--branco);
+  color: var(--preto);
   padding: clamp(4rem, 10vh, 7rem) var(--margem);
   overflow: hidden;
-}
-
-.texto-vazado {
-  font-family: var(--fonte-titulo);
-  font-size: clamp(2.8rem, 8.5vw, 7rem);
-  font-weight: 600;
-  line-height: 1.02;
-  text-transform: uppercase;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(243, 239, 231, 0.45);
-  margin-bottom: clamp(3rem, 8vh, 5rem);
-  max-width: 12ch;
-}
-
-.texto-vazado span {
-  color: var(--laranja);
-  -webkit-text-stroke: 0;
 }
 
 .sobre h2 {
@@ -553,8 +587,13 @@ h2 em.em-laranja {
   margin-bottom: 2.75rem;
 }
 
+.sobre .botao-laranja:hover {
+  background: var(--preto);
+  color: var(--creme);
+}
+
 .sobre-textos p {
-  color: rgba(243, 239, 231, 0.82);
+  color: rgba(30, 29, 26, 0.78);
   font-size: 1.0625rem;
 }
 
@@ -640,8 +679,9 @@ h2 em.em-laranja {
 
 .rodape-credito {
   display: flex;
-  align-items: center;
-  gap: 0.85rem;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
   flex-shrink: 0;
 }
 
@@ -682,7 +722,8 @@ h2 em.em-laranja {
     scroll-behavior: auto;
   }
 
-  .texto-circular {
+  .texto-circular,
+  .seta-circulo {
     animation: none;
   }
 
@@ -794,53 +835,35 @@ h2 em.em-laranja {
   background: var(--laranja);
 }
 
-/* Rodapé no celular: Lara e crédito lado a lado, textos embaixo */
+/* Rodapé no celular: empilha lara, frase e crédito */
 @media (max-width: 760px) {
   .rodape {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 0.9rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.4rem;
     padding: 1.6rem var(--margem) 2rem;
   }
 
   .rodape-esquerda {
-    display: contents;
-  }
-
-  .rodape .logo {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .rodape-credito {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-  }
-
-  .rodape-esquerda .rodape-item {
-    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
   }
 
   .rodape-esquerda .voltar-topo {
     display: none;
   }
 
+  .rodape-credito {
+    align-items: flex-start;
+  }
+
   .assinatura-leticia {
     height: 2.1rem;
   }
-}
 
-/* Celular bem pequeno: um embaixo do outro */
-@media (max-width: 420px) {
-  .rodape {
-    grid-template-columns: 1fr;
-  }
-
-  .rodape-credito {
-    grid-column: 1;
-    grid-row: auto;
-    justify-self: start;
+  .selinho {
+    white-space: normal;
+    text-align: center;
   }
 }
