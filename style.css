@@ -602,72 +602,65 @@ h2 em.em-laranja {
 }
 
 /* ---------- Rodapé ---------- */
+/* Faixa única e compacta, igual ao site original: grupo à esquerda,
+   crédito à direita, grande espaço vazio no meio. */
 
 .rodape {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 2rem 3rem;
-  padding: 3rem var(--margem);
+  gap: 2rem;
+  padding: 2.2rem var(--margem);
 }
 
-.rodape-frase {
-  font-family: var(--fonte-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(30, 29, 26, 0.7);
-  margin-top: 0.9rem;
-}
-
-.rodape-centro {
+.rodape-esquerda {
   display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.75rem;
 }
 
-.voltar-topo {
+.rodape .logo {
+  font-size: 1.875rem;
+  line-height: 1;
+}
+
+.rodape-item {
   font-family: var(--fonte-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.65625rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+  color: rgba(94, 88, 72, 0.85);
+  white-space: nowrap;
 }
 
 .voltar-topo:hover {
   color: var(--laranja);
 }
 
-.direitos {
-  font-family: var(--fonte-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(30, 29, 26, 0.7);
-}
-
-.rodape-direita {
-  text-align: right;
+.rodape-credito {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
 }
 
 .desenvolvido {
   font-family: var(--fonte-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.24em;
+  font-size: 0.65625rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(30, 29, 26, 0.6);
-  margin-bottom: 0.35rem;
+  color: rgba(94, 88, 72, 0.85);
+  white-space: nowrap;
 }
 
 .assinatura-leticia {
-  height: 2.6rem;
+  height: 2.5rem;
   width: auto;
-  margin-left: auto;
   transition: opacity 0.3s ease;
 }
 
-.rodape-direita a:hover .assinatura-leticia {
+.rodape-credito:hover .assinatura-leticia {
   opacity: 0.7;
 }
 
@@ -752,11 +745,10 @@ h2 em.em-laranja {
   .rodape {
     flex-direction: column;
     align-items: flex-start;
+    gap: 1.25rem;
   }
 
-  .rodape-direita {
-    text-align: left;
-  }
+
 
   .assinatura-leticia {
     margin-left: 0;
@@ -769,4 +761,86 @@ h2 em.em-laranja {
   flex-wrap: wrap;
   gap: 1rem;
   justify-content: center;
+}
+
+/* Botão flutuante de voltar ao topo */
+.voltar-topo-flutuante {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 50;
+  width: 2.9rem;
+  height: 2.9rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--preto);
+  color: var(--creme);
+  font-size: 1.15rem;
+  box-shadow: 0 10px 24px rgba(30, 29, 26, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease;
+}
+
+.voltar-topo-flutuante.visivel {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.voltar-topo-flutuante:hover {
+  background: var(--laranja);
+}
+
+/* Rodapé no celular: Lara e crédito lado a lado, textos embaixo */
+@media (max-width: 760px) {
+  .rodape {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.9rem 1rem;
+    padding: 1.6rem var(--margem) 2rem;
+  }
+
+  .rodape-esquerda {
+    display: contents;
+  }
+
+  .rodape .logo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .rodape-credito {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .rodape-esquerda .rodape-item {
+    grid-column: 1 / -1;
+  }
+
+  .rodape-esquerda .voltar-topo {
+    display: none;
+  }
+
+  .assinatura-leticia {
+    height: 2.1rem;
+  }
+}
+
+/* Celular bem pequeno: um embaixo do outro */
+@media (max-width: 420px) {
+  .rodape {
+    grid-template-columns: 1fr;
+  }
+
+  .rodape-credito {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
 }

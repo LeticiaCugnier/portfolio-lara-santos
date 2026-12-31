@@ -29,3 +29,13 @@ var observador = new IntersectionObserver(
 document.querySelectorAll(".reveal").forEach(function (elemento) {
   observador.observe(elemento);
 });
+
+// Botão flutuante de voltar ao topo: aparece depois de rolar um pouco
+const botaoTopo = document.querySelector('.voltar-topo-flutuante');
+if (botaoTopo) {
+  const alternarBotaoTopo = () => {
+    botaoTopo.classList.toggle('visivel', window.scrollY > 480);
+  };
+  window.addEventListener('scroll', alternarBotaoTopo, { passive: true });
+  alternarBotaoTopo();
+}
