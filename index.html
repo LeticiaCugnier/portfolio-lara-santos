@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lara Santos — Design gráfico</title>
+  <meta name="description" content="Portfólio de Lara Santos, designer gráfica. Ideias que ganham forma: identidade visual, estamparia e experimentação.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <div class="topbar">
+    <p>Design gráfico · Direção visual · Experimentação</p>
+    <p>Portfólio 2026<span class="asterisco" aria-hidden="true">✳</span></p>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="cabecalho">
+    <a class="logo" href="#inicio" aria-label="Lara Santos — voltar ao início">lara<span class="asterisco" aria-hidden="true">✳</span></a>
+    <nav class="menu" aria-label="Navegação principal">
+      <a href="#trabalhos">Trabalhos <sup>01</sup></a>
+      <a href="#sobre">Sobre <sup>02</sup></a>
+      <a href="#contato">Contato <sup>03</sup></a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="hero-texto">
+        <div class="pilulas">
+          <span class="pilula">Olá, eu sou a Lara Santos</span>
+          <span class="pilula">Designer gráfica · Brasil</span>
+        </div>
+        <h1>Ideias que <em>ganham</em> forma.</h1>
+        <p class="hero-paragrafo">
+          Exploro ideias, conto histórias e transformo referências em
+          experiências visuais — do conceito à peça final, com curiosidade
+          em cada etapa do caminho.
+        </p>
+        <a class="botao botao-preto" href="#trabalhos">Ver trabalhos <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="hero-arte" aria-hidden="true">
+        <div class="circulo-azul">
+          <svg class="texto-circular" viewBox="0 0 200 200" role="presentation">
+            <defs>
+              <path id="caminho-circulo" d="M 100,100 m -78,0 a 78,78 0 1,1 156,0 a 78,78 0 1,1 -156,0"></path>
+            </defs>
+            <text>
+              <textPath href="#caminho-circulo">Criatividade em movimento ↘ Criatividade em movimento ↘&#160;</textPath>
+            </text>
+          </svg>
+          <span class="asterisco-gigante">✳</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trabalhos -->
+    <section class="trabalhos" id="trabalhos">
+      <p class="rotulo">01 / Seleção de projetos</p>
+      <h2>Um pouco do que <em>faço</em>.</h2>
+      <p class="intro">
+        Uma seleção de projetos autorais, estudos e experimentações —
+        trabalhos em que processo e resultado caminham juntos.
+      </p>
+
+      <div class="grade-projetos">
+
+        <article class="projeto projeto-largo reveal">
+          <a class="projeto-imagem" href="https://www.behance.net/lar_crist" target="_blank" rel="noopener noreferrer" aria-label="Ver o projeto Urutu no Behance">
+            <div class="placeholder placeholder-urutu" aria-hidden="true">
+              <span class="placeholder-asterisco">✳</span>
+              <span class="placeholder-titulo">Urutu</span>
+              <span class="placeholder-sub">Cai. Levanta. De novo.</span>
+            </div>
+            <img src="assets/urutu.jpg" alt="Projeto Urutu — Cai. Levanta. De Novo." loading="lazy">
+            <span class="selo">01 — Projeto</span>
+            <span class="botao-seta" aria-hidden="true">↗</span>
+          </a>
+          <div class="projeto-info">
+            <h3>Urutu</h3>
+            <p>Identidade visual · Campanha <span class="ano">2025</span></p>
+          </div>
+        </article>
+
+        <article class="projeto projeto-direita reveal">
+          <a class="projeto-imagem" href="https://www.behance.net/lar_crist" target="_blank" rel="noopener noreferrer" aria-label="Ver o projeto Tecido de Chita no Behance">
+            <div class="placeholder placeholder-chita" aria-hidden="true">
+              <span class="placeholder-asterisco">✳</span>
+              <span class="placeholder-titulo">Tecido de Chita</span>
+              <span class="placeholder-sub">Estamparia · Vetorização</span>
+            </div>
+            <img src="assets/tecido-de-chita.jpg" alt="Projeto Tecido de Chita — estamparia e vetorização" loading="lazy">
+            <span class="selo">02 — Projeto</span>
+            <span class="botao-seta" aria-hidden="true">↗</span>
+          </a>
+          <div class="projeto-info">
+            <h3>Tecido de Chita</h3>
+            <p>Estamparia · Vetorização <span class="ano">2025</span></p>
+          </div>
+        </article>
+
+        <article class="projeto projeto-largo reveal">
+          <a class="projeto-imagem" href="https://www.behance.net/gallery/256158725" target="_blank" rel="noopener noreferrer" aria-label="Ver o Portfólio gráfico no Behance">
+            <div class="placeholder placeholder-portfolio" aria-hidden="true">
+              <span class="placeholder-asterisco">✳</span>
+              <span class="placeholder-titulo">Portfólio gráfico</span>
+              <span class="placeholder-sub">Seleção de trabalhos</span>
+            </div>
+            <img src="assets/portfolio-capa.jpg" alt="Portfólio gráfico — seleção de trabalhos de Lara Santos" loading="lazy">
+            <span class="selo">03 — Portfólio</span>
+            <span class="botao-seta" aria-hidden="true">↗</span>
+          </a>
+          <div class="projeto-info">
+            <h3>Portfólio gráfico</h3>
+            <p>Seleção de trabalhos <span class="ano">2026</span></p>
+          </div>
+        </article>
+
+      </div>
+
+      <a class="botao botao-contorno" href="https://www.behance.net/lar_crist" target="_blank" rel="noopener noreferrer">
+        Ver todos os projetos no Behance <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <!-- Sobre -->
+    <section class="sobre" id="sobre">
+      <p class="texto-vazado" aria-hidden="true">Um olhar em constante construção <span>✳</span></p>
+
+      <p class="rotulo rotulo-claro">02 / Sobre mim</p>
+      <h2>Oi, eu sou a <em class="em-laranja">Lara</em>. Prazer!</h2>
+
+      <div class="sobre-textos">
+        <p>
+          Sou designer gráfica e gosto de investigar possibilidades:
+          misturo referências, testo caminhos e procuro soluções visuais
+          com identidade própria. Valorizo o processo tanto quanto o
+          resultado — é nele que a curiosidade vira descoberta e a
+          experimentação vira linguagem.
+        </p>
+        <p>
+          Este portfólio reúne projetos, estudos e achados pelo caminho.
+          Cada trabalho é uma forma de aprender, testar e comunicar —
+          e de continuar construindo um olhar que nunca fica pronto.
+        </p>
+      </div>
+
+      <a class="botao botao-laranja" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <!-- Contato -->
+    <section class="contato" id="contato">
+      <span class="asterisco-fundo" aria-hidden="true">✳</span>
+
+      <p class="rotulo rotulo-claro">03 / Contato</p>
+      <p class="contato-frase">Tem uma ideia em mente?</p>
+      <h2>Vamos criar algo <em class="em-laranja">juntos</em>.</h2>
+
+      <div class="contato-botoes">
+        <a class="botao botao-contorno-claro" href="https://www.behance.net/lar_crist" target="_blank" rel="noopener noreferrer">
+          Me encontre no Behance <span aria-hidden="true">↗</span>
+        </a>
+        <a class="botao botao-contorno-claro" href="https://www.linkedin.com/in/lara-santos-93b356347/" target="_blank" rel="noopener noreferrer">
+          Me encontre no LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="rodape">
+    <div class="rodape-esquerda">
+      <a class="logo" href="#inicio" aria-label="Lara Santos — voltar ao início">lara<span class="asterisco" aria-hidden="true">✳</span></a>
+      <p class="rodape-frase">Feito com curiosidade e intenção.</p>
+    </div>
+
+    <div class="rodape-centro">
+      <a class="voltar-topo" href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+      <p class="direitos">© Lara Santos · 2026</p>
+    </div>
+
+    <div class="rodape-direita">
+      <p class="desenvolvido">Desenvolvido por</p>
+      <a href="https://leticia-cugnier.netlify.app" target="_blank" rel="noopener noreferrer" aria-label="Portfólio de Letícia Cúgnier, desenvolvedora deste site">
+        <img class="assinatura-leticia" src="assets/logo-leticia.png" alt="Assinatura de Letícia Cúgnier">
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
