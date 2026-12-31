@@ -16,9 +16,9 @@ portfolio-lara-santos/
 ├── script.js           # placeholder das imagens e animação de entrada
 ├── README.md
 └── assets/
-    ├── urutu.jpg               # imagem do projeto Urutu (a adicionar)
-    ├── tecido-de-chita.jpg     # imagem do projeto Tecido de Chita (a adicionar)
-    ├── portfolio-capa.jpg      # capa do Portfólio gráfico (a adicionar)
+    ├── urutu.jpg               # imagem do projeto Urutu
+    ├── tecido-de-chita.jpg     # imagem do projeto Tecido de Chita
+    ├── portfolio-capa.jpg      # capa do Portfólio gráfico
     └── logo-leticia.png        # assinatura da desenvolvedora (rodapé)
 ```
 
@@ -50,11 +50,7 @@ exatamente estes nomes:
 | `assets/tecido-de-chita.jpg` | Tecido de Chita — Estamparia · Vetorização (2025) |
 | `assets/portfolio-capa.jpg` | Portfólio gráfico — Seleção de trabalhos (2026) |
 
-As imagens do Urutu e do Tecido de Chita já estão na pasta. A capa do
-Portfólio gráfico (`assets/portfolio-capa.jpg`) ainda falta: enquanto o
-arquivo não estiver lá, a página exibe um placeholder colorido com o
-título do projeto. Basta soltar a imagem em `assets/` que ela aparece
-automaticamente.
+As imagens dos três projetos já estão na pasta `assets/`.
 
 ## Links
 

@@ -544,30 +544,70 @@ h2 em.em-laranja {
   gap: 1.25rem 2rem;
 }
 
-.selinho {
-  border: 1.5px dashed var(--azul);
-  border-radius: 999px;
-  padding: 0.55rem 1.2rem;
-  font-family: var(--fonte-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--azul);
-  transform: rotate(-3deg);
-  white-space: nowrap;
-}
-
-.selinho .asterisco {
-  margin-right: 0.5em;
-}
-
 /* ---------- Sobre ---------- */
+/* Foto da Lara à esquerda (retrato vertical), texto à direita. */
 
 .sobre {
   background: var(--branco);
   color: var(--preto);
   padding: clamp(4rem, 10vh, 7rem) var(--margem);
   overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.sobre-foto {
+  position: relative;
+  width: 100%;
+  max-width: 27rem;
+  aspect-ratio: 3 / 4;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--creme) 0%, #e3e8f7 55%, #cdd8f2 100%);
+}
+
+.sobre-foto-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.sobre-foto-placeholder .asterisco {
+  color: var(--laranja);
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.sobre-foto-placeholder span:last-child {
+  font-family: var(--fonte-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--azul);
+}
+
+.sobre-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sobre-foto img.sem-imagem {
+  display: none;
+}
+
+.sobre-conteudo {
+  min-width: 0;
 }
 
 .sobre h2 {
@@ -577,9 +617,9 @@ h2 em.em-laranja {
 
 .sobre-textos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
-  gap: 1.75rem 3.5rem;
-  max-width: 62rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 38rem;
   margin-bottom: 2.75rem;
 }
 
@@ -593,13 +633,26 @@ h2 em.em-laranja {
   font-size: 1.0625rem;
 }
 
+/* Sobre no celular: foto em cima, texto embaixo */
+@media (max-width: 760px) {
+  .sobre {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .sobre-foto {
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+}
+
 /* ---------- Contato ---------- */
 
 .contato {
   position: relative;
   background: var(--azul);
   color: var(--creme);
-  padding: clamp(4.5rem, 12vh, 8rem) var(--margem);
+  padding: clamp(4.5rem, 12vh, 8rem) var(--margem) clamp(5.5rem, 10vh, 7rem);
   overflow: hidden;
 }
 
@@ -667,6 +720,22 @@ h2 em.em-laranja {
   text-transform: uppercase;
   color: rgba(94, 88, 72, 0.85);
   white-space: nowrap;
+}
+
+/* Voltar ao topo: canto inferior direito da seção azul, acima do rodapé */
+.voltar-topo {
+  position: absolute;
+  right: var(--margem);
+  bottom: 1.5rem;
+  z-index: 2;
+  padding: 0.5rem 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 231, 0.85);
+  white-space: nowrap;
+  transition: color 0.3s ease;
 }
 
 .voltar-topo:hover {
@@ -800,36 +869,6 @@ h2 em.em-laranja {
   justify-content: center;
 }
 
-/* Botão flutuante de voltar ao topo */
-.voltar-topo-flutuante {
-  position: fixed;
-  right: 1.1rem;
-  bottom: 1.1rem;
-  z-index: 50;
-  width: 2.9rem;
-  height: 2.9rem;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--preto);
-  color: var(--creme);
-  font-size: 1.15rem;
-  box-shadow: 0 10px 24px rgba(30, 29, 26, 0.25);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
-  transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease;
-}
-
-.voltar-topo-flutuante.visivel {
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
-}
-
-.voltar-topo-flutuante:hover {
-  background: var(--laranja);
-}
 
 /* Rodapé no celular: empilha lara, frase e crédito */
 @media (max-width: 760px) {
@@ -846,9 +885,6 @@ h2 em.em-laranja {
     gap: 0.6rem;
   }
 
-  .rodape-esquerda .voltar-topo {
-    display: none;
-  }
 
   .rodape-credito {
     align-items: flex-start;
@@ -858,10 +894,6 @@ h2 em.em-laranja {
     height: 2.1rem;
   }
 
-  .selinho {
-    white-space: normal;
-    text-align: center;
-  }
 }
 
 /* Apresentação do hero: esquerda x direita na mesma linha */

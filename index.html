@@ -131,31 +131,40 @@
         <a class="botao botao-contorno" href="https://www.behance.net/lar_crist" target="_blank" rel="noopener noreferrer">
           Ver todos os projetos no Behance <span aria-hidden="true">↗</span>
         </a>
-        <p class="selinho"><span class="asterisco" aria-hidden="true">✳</span> Um olhar em constante construção</p>
       </div>
     </section>
 
     <!-- Sobre -->
     <section class="sobre" id="sobre">
-      <p class="rotulo">02 / Sobre mim</p>
-      <h2>Oi, eu sou a <em class="em-laranja">Lara</em>. Prazer!</h2>
+      <figure class="sobre-foto">
+        <div class="sobre-foto-placeholder" aria-hidden="true">
+          <span class="asterisco">✳</span>
+          <span>Foto da Lara</span>
+        </div>
+        <img src="assets/foto-lara.jpg" alt="Foto de Lara Santos" onerror="this.classList.add('sem-imagem')">
+      </figure>
 
-      <div class="sobre-textos">
-        <p>
-          Sou designer gráfica e gosto de investigar possibilidades:
-          misturo referências, testo caminhos e procuro soluções visuais
-          com identidade própria. Valorizo o processo tanto quanto o
-          resultado — é nele que a curiosidade vira descoberta e a
-          experimentação vira linguagem.
-        </p>
-        <p>
-          Este portfólio reúne projetos, estudos e achados pelo caminho.
-          Cada trabalho é uma forma de aprender, testar e comunicar —
-          e de continuar construindo um olhar que nunca fica pronto.
-        </p>
+      <div class="sobre-conteudo">
+        <p class="rotulo">02 / Sobre mim</p>
+        <h2>Oi, eu sou a Lara.<br><em class="em-laranja">Prazer!</em></h2>
+
+        <div class="sobre-textos">
+          <p>
+            Sou designer gráfica e gosto de investigar possibilidades:
+            misturo referências, testo caminhos e procuro soluções visuais
+            com identidade própria. Valorizo o processo tanto quanto o
+            resultado — é nele que a curiosidade vira descoberta e a
+            experimentação vira linguagem.
+          </p>
+          <p>
+            Este portfólio reúne projetos, estudos e achados pelo caminho.
+            Cada trabalho é uma forma de aprender, testar e comunicar —
+            e de continuar construindo um olhar que nunca fica pronto.
+          </p>
+        </div>
+
+        <a class="botao botao-laranja" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
       </div>
-
-      <a class="botao botao-laranja" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
     </section>
 
     <!-- Contato -->
@@ -174,6 +183,8 @@
           Me encontre no LinkedIn <span aria-hidden="true">↗</span>
         </a>
       </div>
+
+      <a class="voltar-topo" href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
     </section>
 
   </main>
@@ -183,7 +194,6 @@
     <div class="rodape-esquerda">
       <a class="logo" href="#inicio" aria-label="Lara Santos, voltar ao início">lara<span class="asterisco" aria-hidden="true">✳</span></a>
       <p class="rodape-item">Feito com curiosidade e intenção.</p>
-      <a class="rodape-item voltar-topo" href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
     </div>
 
     <a class="rodape-credito" href="https://leticia-cugnier.netlify.app" target="_blank" rel="noopener noreferrer" aria-label="Site criado por Letícia Cúgnier — visitar portfólio">
@@ -192,7 +202,6 @@
     </a>
   </footer>
 
-  <a class="voltar-topo-flutuante" href="#inicio" aria-label="Voltar ao topo">↑</a>
 
   <script src="script.js"></script>
 </body>
