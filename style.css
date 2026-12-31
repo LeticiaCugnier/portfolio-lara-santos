@@ -287,12 +287,8 @@ h2 em.em-laranja {
   font-size: 0.8125rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(30, 29, 26, 0.75);
+  color: rgba(94, 88, 72, 0.9);
   margin-bottom: 2rem;
-}
-
-.hero-apresentacao .asterisco {
-  margin-right: 0.5em;
 }
 
 .hero h1 {
@@ -866,4 +862,18 @@ h2 em.em-laranja {
     white-space: normal;
     text-align: center;
   }
+}
+
+/* Apresentação do hero: esquerda x direita na mesma linha */
+.hero-apresentacao {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.hero-apresentacao p {
+  margin: 0;
 }
