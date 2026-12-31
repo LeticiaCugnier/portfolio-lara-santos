@@ -60,7 +60,7 @@ automaticamente.
 
 - LinkedIn da Lara: <https://www.linkedin.com/in/lara-santos-93b356347/>
 - Behance da Lara: <https://www.behance.net/lar_crist>
-- Portfólio gráfico no Behance: <https://www.behance.net/gallery/256158725>
+- Portfólio gráfico no Behance: <https://www.behance.net/gallery/256194551/Portfolio-Design-Grafico>
 - Desenvolvido por Letícia Cúgnier: <https://leticia-cugnier.netlify.app>
 
 ---
