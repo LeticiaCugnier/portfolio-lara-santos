@@ -37,7 +37,7 @@ python3 -m http.server 8000
 - HTML5 semântico
 - CSS3 puro (Grid, Flexbox, variáveis, animações e media queries)
 - JavaScript puro (sem frameworks)
-- Google Fonts: Fraunces (títulos), Inter (textos) e Space Mono (rótulos)
+- Google Fonts: Playfair Display (títulos), Inter (textos) e Space Mono (rótulos)
 
 ## Imagens dos projetos
 
